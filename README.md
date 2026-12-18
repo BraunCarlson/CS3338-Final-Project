@@ -1,133 +1,215 @@
+
 # Crane / Plush Inventory System (CPIS)
 
-## Project Overview
+## 1. Project Overview
 
 The Crane / Plush Inventory System (CPIS) is a proposed inventory management application designed to help businesses organize, monitor, and manage plush prizes, crane machines, and inventory storage.
 
-The purpose of this project is to provide a centralized system for tracking inventory quantities, managing crane machines, organizing prize information, and maintaining accurate inventory records.
+The system aims to provide a centralized platform for tracking inventory quantities, managing crane machines, organizing prize information, and maintaining accurate inventory records.
 
 This project is being developed as part of CS3338 Software Engineering.
 
-## Project Goals
+## 2. Project Goals and Objectives
 
 The primary goals of CPIS are:
 
-1. **Prize Management:** Register, update, view, and manage plush prizes and other inventory items.
-2. **Crane Management:** Register and manage crane machines and their associated information.
-3. **Inventory Management:** Track inventory quantities and storage locations.
-4. **Shipment Tracking:** Track incoming shipments and inventory transfers.
-5. **User Management:** Introduce user accounts, roles, and access permissions.
-6. **Activity Logging:** Maintain records of important system activities.
+- Maintain accurate records of plush prize inventory.
+- Track inventory quantities and availability.
+- Manage information about individual crane machines.
+- Organize plush prizes and their associated information.
+- Reduce manual inventory tracking and recordkeeping.
+- Provide an organized and accessible inventory management interface.
+- Improve the efficiency and accuracy of inventory operations.
 
-## Development Snapshots
+## 3. Target Users
 
-The project is divided into four development snapshots.
+The intended users of CPIS include:
 
-### Snapshot 1 — Core Inventory System
-- Establish project requirements and scope.
-- Design the system architecture and technical environment.
-- Implement prize management.
-- Implement crane management.
-- Establish storage and inventory tracking.
+- **Business Owners:** Monitor overall inventory and machine information.
+- **Employees:** Update inventory quantities and manage prize records.
+- **Inventory Managers:** Organize inventory and maintain accurate records.
 
-### Snapshot 2 — Inventory Operations
-- Implement shipment tracking.
-- Support inventory transfers between locations.
-- Track inventory adjustments and changes.
-- Expand inventory management functionality.
-
-### Snapshot 3 — User Management and Security
-- Implement user authentication.
-- Introduce role-based access permissions.
-- Implement system activity logging.
-- Improve accountability and system security.
-
-### Snapshot 4 — Finalization
-- Review and refine existing functionality.
-- Perform final integration and quality checks.
-- Complete project documentation.
-- Identify limitations and opportunities for future development.
-
-## Technology Stack
+## 4. Technology Stack
 
 The planned technology stack includes:
 
 | Component | Technology |
 |---|---|
-| Frontend | React |
-| Programming Language | TypeScript |
-| Styling | Tailwind CSS |
+| Frontend | React.js |
 | Backend | Node.js |
 | Backend Framework | Express.js |
 | Database | PostgreSQL |
-| Database ORM | Prisma |
 | Containerization | Docker |
-| Container Management | Docker Compose |
-| Version Control | Git and GitHub |
+| Version Control | Git / GitHub |
+| Project Management | Jira |
+| Documentation | LaTeX |
+| Testing Documentation | TestRail |
 
-## Project Management
+## 5. Project Objectives by Snapshot
 
-Development tasks, sprint planning, assignments, dependencies, and progress tracking are managed through Jira.
+### Snapshot 1 - Initial Planning and Foundation
 
-**Jira Project:**  
+Establish the foundation of the project through planning, architecture design, documentation, task delegation, and technology selection.
+
+Planned deliverables include:
+- Initial project requirements.
+- Software Design Document (SDD).
+- Software Requirements Specification (SRS).
+- Initial Design Specification.
+- Initial workflow diagram.
+- Docker Compose configuration.
+- Initial Jira sprint and task assignments.
+- Project repository structure.
+
+### Snapshot 2 - First Checkpoint
+
+Expand the project with an additional major feature.
+
+Planned deliverables include:
+- Implementation planning for the new feature.
+- Updated SDD and SRS.
+- Updated Design Specification and User Manual.
+- Updated workflow diagram.
+- TestRail test cases and test run documentation.
+- Updated Jira tasks and sprint objectives.
+- Additional dependencies if required.
+
+### Snapshot 3 - Second Checkpoint
+
+Introduce another major feature and expand the system's planned functionality.
+
+Planned deliverables include:
+- New feature objectives and tasks.
+- Updated project documentation.
+- Updated workflow and design specifications.
+- TestRail test cases and reports.
+- Updated dependencies and libraries.
+- Updated Jira sprint assignments.
+
+### Snapshot 4 - Final Submission
+
+Finalize the project documentation and reflect on the completed objectives.
+
+Planned deliverables include:
+- Final documentation revisions.
+- Final TestRail report.
+- Final snapshot reflection.
+- Future work and possible improvements.
+- Updated design specifications and workflow.
+- Final project presentation.
+
+## 6. System Architecture
+
+CPIS is planned around three primary components:
+
+1. **Frontend:** React.js provides the user interface through which employees interact with the inventory system.
+2. **Backend:** Node.js and Express.js process application requests and manage communication between the frontend and database.
+3. **Database:** PostgreSQL stores inventory records, plush prize information, and crane machine information.
+
+Docker Compose is used to define the planned frontend, backend, and database services.
+
+## 7. Repository Structure
+
+```text
+CS3338-Final-Project/
+│
+├── frontend/
+├── backend/
+├── database/
+├── docs/
+│   ├── Snapshot-Objectives/
+│   ├── SDD.tex
+│   ├── SRS.tex
+│   ├── Design-Spec.tex
+│   └── Workflow-Diagram.md
+│
+├── docker-compose.yml
+├── README.md
+└── .gitignore
+```
+
+## 8. Installation and Access
+
+### Current Project Status
+
+CPIS is currently in its initial planning and architecture stage. The repository contains project documentation and the planned development structure. The application is not yet ready for normal end-user operation.
+
+### Planned Development Environment
+
+The planned development environment requires:
+
+- Node.js 20 or later.
+- npm.
+- Docker Desktop or Docker Engine.
+- Git.
+- A code editor such as Visual Studio Code.
+
+### Planned Setup
+
+Once the frontend and backend applications have been implemented:
+
+1. Clone the repository:
+
+   `git clone https://github.com/BraunCarlson/CS3338-Final-Project.git`
+
+2. Navigate into the project directory:
+
+   `cd CS3338-Final-Project`
+
+3. Start the configured services:
+
+   `docker compose up --build`
+
+4. Access the frontend through:
+
+   `http://localhost:3000`
+
+5. The backend API will be available through:
+
+   `http://localhost:5000`
+
+These access instructions will be finalized as application development progresses.
+
+## 9. Project Management
+
+Project tasks, assignments, sprint planning, and progress tracking are managed through Jira.
+
+**Jira Project Board:**
+
 https://cs-3338-group-2.atlassian.net/jira/software/projects/CPIS/summary
 
-## Repository Structure
+The project uses sprint-based task management to organize development work and monitor progress across the four snapshots.
 
-The repository will contain the following project resources:
+## 10. Project Documentation
 
-- `README.md` — Project overview and access instructions.
-- `docs/` — Software engineering documentation.
-- `frontend/` — React and TypeScript frontend application.
-- `backend/` — Node.js and Express backend application.
-- `docker-compose.yml` — Container and service configuration.
+Additional project documentation is maintained in the `docs/` directory.
 
-Additional documentation will include:
+| Document | Description |
+|---|---|
+| SDD.tex | Software Design Document |
+| SRS.tex | Software Requirements Specification |
+| Design-Spec.tex | Detailed system design specification |
+| Workflow-Diagram.md | High-level system workflow |
+| Snapshot-Objectives/ | Objectives and reflections for each snapshot |
 
-- Software Design Document (SDD)
-- Software Requirements Specification (SRS)
-- Design Specification
-- Snapshot Objectives
-- TestRail Reports
-- Workflow Diagram
+## 11. Future Work
 
-## Installation and Access
+Potential future improvements include:
 
-### Prerequisites
+- User authentication and role-based access.
+- Inventory reporting and analytics.
+- Inventory alerts for low-stock prizes.
+- Enhanced crane machine management.
+- Inventory history and transaction tracking.
+- Improved reporting and dashboard functionality.
 
-The development environment will require:
+These features will be evaluated as the project progresses.
 
-- Node.js and npm
-- Git
-- Docker Desktop
-- A GitHub account
+## 12. Course Information
 
-### Repository Access
-
-Clone the repository:
-
-```bash
-git clone https://github.com/BraunCarlson/CS3338-Final-Project.git
-```
-
-Navigate into the project:
-
-```bash
-cd CS3338-Final-Project
-```
-
-Application installation and startup instructions will be added as the frontend, backend, and Docker configurations are implemented.
-
-## Project Documentation
-
-All project documentation and development resources will be maintained in this GitHub repository.
-
-Documentation will be updated throughout each development snapshot to reflect changes in system requirements, architecture, functionality, and testing.
-
-## Course Information
-
-**Course:** CS3338 — Software Engineering
+**Course:** CS3338 - Software Engineering
 
 **Project:** Crane / Plush Inventory System (CPIS)
 
-**Repository:** https://github.com/BraunCarlson/CS3338-Final-Project
+**Repository:**  
+https://github.com/BraunCarlson/CS3338-Final-Project
