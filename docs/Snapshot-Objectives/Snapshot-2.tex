@@ -1,0 +1,288 @@
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\onehalfspacing
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge \textbf{Crane / Plush Inventory System}}\\[0.5cm]
+    {\Large CPIS}\\[1.5cm]
+
+    {\LARGE \textbf{Snapshot 2 Objectives}}\\[1cm]
+
+    {\large Inventory Operations and Shipment Planning}\\[2cm]
+
+    \textbf{Course:} CS3338 -- Software Engineering\\[0.3cm]
+    \textbf{Project Repository:}
+
+    \url{https://github.com/BraunCarlson/CS3338-Final-Project}
+
+    \vfill
+
+    \textbf{Snapshot Period:}\\
+    Following Snapshot 1
+
+    \vspace{1cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+The purpose of Snapshot 2 is to expand the CPIS project
+framework beyond the foundational inventory management
+scope established in Snapshot 1.
+
+This snapshot focuses on planning and documenting
+inventory operations, shipment tracking, and transfers
+between storage locations. These capabilities are
+intended to provide a structured approach for tracking
+how inventory moves throughout the proposed system.
+
+The work in this snapshot will focus on requirements,
+system design, workflow documentation, and test
+planning. It does not claim that the complete
+application functionality has been implemented.
+
+\section{Primary Objectives}
+
+\subsection{Inventory Operations}
+
+Define the planned processes for managing inventory
+changes and maintaining accurate inventory records.
+
+The proposed system should account for:
+
+\begin{itemize}
+    \item Recording inventory additions.
+    \item Recording inventory removals.
+    \item Documenting inventory quantity adjustments.
+    \item Identifying the reason for inventory changes.
+    \item Maintaining consistency between inventory
+    records and storage locations.
+\end{itemize}
+
+\subsection{Shipment Tracking}
+
+Establish the requirements and design for tracking
+shipments associated with inventory movement.
+
+The proposed system should support:
+
+\begin{itemize}
+    \item Recording shipment information.
+    \item Identifying shipment contents.
+    \item Associating shipments with relevant storage
+    locations.
+    \item Tracking planned shipment status.
+    \item Documenting shipment receipt and completion.
+\end{itemize}
+
+\subsection{Inventory Transfers}
+
+Define the process for transferring inventory between
+storage locations.
+
+The proposed transfer workflow should include:
+
+\begin{itemize}
+    \item Identifying the source storage location.
+    \item Identifying the destination storage location.
+    \item Specifying the inventory item and quantity.
+    \item Recording transfer details.
+    \item Documenting transfer completion.
+    \item Preventing transfers that exceed available
+    inventory quantities.
+\end{itemize}
+
+\subsection{Workflow Documentation}
+
+Document the proposed workflows for inventory
+operations, shipment tracking, and inventory transfers.
+
+The documentation should explain the expected sequence
+of actions, relevant system information, and how
+inventory records are intended to remain consistent.
+
+\subsection{Testing Documentation}
+
+Expand the project's testing documentation for the
+planned inventory operation workflows.
+
+Testing documentation should identify expected
+behavior, possible invalid inputs, and scenarios that
+may cause inventory inconsistencies.
+
+\section{Technology Stack}
+
+The proposed CPIS framework continues to use the
+technology stack established in Snapshot 1:
+
+\begin{itemize}
+    \item \textbf{Frontend:} React 18 with JavaScript,
+    using Vite as the frontend development and build tool.
+    \item \textbf{Backend:} Node.js 20 and Express.js 4
+    for the planned server-side API.
+    \item \textbf{Database:} PostgreSQL 16 as the planned
+    relational database management system.
+    \item \textbf{Database Connectivity:} The Node.js
+    \texttt{pg} package for planned database connectivity.
+    \item \textbf{Containerization:} Docker and Docker
+    Compose for the development environment.
+    \item \textbf{Version Control:} Git and GitHub for
+    source control and team collaboration.
+\end{itemize}
+
+These technologies define the planned technical
+foundation. Snapshot 2 focuses on extending the
+project framework and documentation rather than
+claiming completed application functionality.
+
+\section{Sprint Objectives}
+
+Snapshot 2 is organized around the following areas
+of work.
+
+\subsection{Inventory Operations Planning}
+
+The objective is to define how inventory additions,
+removals, and adjustments should be represented
+within CPIS.
+
+Expected outcomes:
+
+\begin{itemize}
+    \item Inventory operation requirements are documented.
+    \item Inventory adjustment scenarios are identified.
+    \item Expected inventory quantity behavior is defined.
+    \item Relevant workflow documentation is prepared.
+\end{itemize}
+
+\subsection{Shipment and Transfer Planning}
+
+The objective is to document how shipments and
+transfers are intended to interact with inventory
+records and storage locations.
+
+Expected outcomes:
+
+\begin{itemize}
+    \item Shipment information requirements are documented.
+    \item Shipment status expectations are defined.
+    \item Inventory transfer requirements are documented.
+    \item Source and destination location workflows
+    are described.
+    \item Invalid transfer scenarios are identified.
+\end{itemize}
+
+\section{Testing and Validation}
+
+Testing documentation for Snapshot 2 will focus on
+the planned inventory operations, shipments, and
+transfers.
+
+Potential test scenarios include:
+
+\begin{enumerate}
+    \item Recording an inventory addition with a valid
+    quantity.
+    \item Attempting an inventory removal greater than
+    the available quantity.
+    \item Recording an inventory adjustment with an
+    invalid quantity.
+    \item Creating a shipment with missing required
+    information.
+    \item Recording a transfer between valid storage
+    locations.
+    \item Attempting a transfer with insufficient
+    available inventory.
+    \item Attempting a transfer to an invalid destination.
+\end{enumerate}
+
+Test cases and test results are to be organized in
+TestRail as required for Snapshot 2. Reports should
+document the test cases and their recorded outcomes.
+No test result should be represented as passed unless
+it has actually been executed and verified.
+
+\section{Snapshot 2 Scope}
+
+Snapshot 2 includes:
+
+\begin{itemize}
+    \item Inventory operation requirements and planning.
+    \item Shipment tracking requirements and planning.
+    \item Inventory transfer requirements and planning.
+    \item Workflow documentation for inventory movement.
+    \item Identification of validation scenarios.
+    \item Snapshot 2 testing documentation and TestRail
+    reporting.
+\end{itemize}
+
+The following areas remain for future snapshots:
+
+\begin{itemize}
+    \item User authentication and account management.
+    \item Role-based access permissions.
+    \item System activity logging.
+    \item Final project-wide review and documentation.
+\end{itemize}
+
+\section{Success Criteria}
+
+Snapshot 2 will be considered complete when:
+
+\begin{enumerate}
+    \item Inventory operation requirements are documented.
+    \item Shipment tracking requirements are documented.
+    \item Inventory transfer workflows are described.
+    \item Relevant invalid-input scenarios are identified.
+    \item Workflow documentation is maintained.
+    \item Snapshot 2 test cases are organized in TestRail.
+    \item Required Snapshot 2 test reporting is documented.
+    \item Snapshot documentation is maintained in GitHub.
+\end{enumerate}
+
+\section{Transition to Snapshot 3}
+
+Upon completion of Snapshot 2, the CPIS project framework
+will include documented plans for inventory operations,
+shipment tracking, and transfers between storage
+locations.
+
+Snapshot 3 will build upon this foundation by focusing
+on user authentication, account management, role-based
+permissions, and system activity tracking.
+
+\section{Document Version History}
+
+\begin{center}
+\begin{tabular}{|c|c|p{8cm}|}
+\hline
+\textbf{Version} & \textbf{Date} & \textbf{Description} \\
+\hline
+1.0 & December 18, 2026 &
+Initial Snapshot 2 objectives document. \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}
