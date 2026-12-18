@@ -1,0 +1,575 @@
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\onehalfspacing
+
+\begin{document}
+
+% COVER PAGE
+
+\begin{titlepage}
+\centering
+
+\vspace*{2cm}
+
+{\Huge \textbf{Crane / Plush Inventory System}}\\[0.4cm]
+{\Large CPIS}\\[1.5cm]
+
+{\LARGE \textbf{Software Requirements Specification}}\\[1cm]
+
+{\large Version 1.0}\\[2cm]
+
+\textbf{Course:} CS3338 -- Software Engineering\\[0.4cm]
+
+\textbf{Project Repository:}\\
+\url{https://github.com/BraunCarlson/CS3338-Final-Project}
+
+\vfill
+
+\textbf{Document Status:} Initial Specification
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% VERSION HISTORY
+
+\section{Version History}
+
+\begin{center}
+\begin{tabular}{|c|c|p{8cm}|}
+\hline
+Version & Date & Description \\
+\hline
+1.0 & December 18, 2026 &
+Initial requirements specification for CPIS. \\
+\hline
+\end{tabular}
+\end{center}
+
+% INTRODUCTION
+
+\section{Introduction}
+
+\subsection{Purpose}
+
+The purpose of this Software Requirements
+Specification (SRS) is to define the functional
+and non-functional requirements of the Crane /
+Plush Inventory System (CPIS).
+
+CPIS is intended to provide a centralized inventory
+management application for businesses that operate
+crane machines and manage plush prizes.
+
+The application will allow multiple employees
+within one business to access and manage shared
+inventory information.
+
+This document establishes the requirements that
+will guide system design, implementation, and
+testing throughout the project's development
+snapshots.
+
+\subsection{Intended Audience}
+
+The intended audience includes:
+
+\begin{itemize}
+    \item Project developers responsible for
+    implementing the application.
+    \item Project managers responsible for
+    coordinating development.
+    \item Business owners and administrators.
+    \item Managers responsible for inventory.
+    \item Employees who interact with inventory.
+    \item Testers responsible for validating
+    system functionality.
+    \item Course instructors evaluating the project.
+\end{itemize}
+
+\subsection{Project Overview}
+
+CPIS will provide a centralized location for
+managing plush prizes, crane machines, storage
+locations, and inventory quantities.
+
+Multiple employees within the same business
+will be able to work with shared inventory records.
+
+The planned application will use a React frontend,
+an Express backend, and a PostgreSQL database.
+
+Development will occur across four snapshots,
+with each snapshot introducing additional
+functionality.
+
+\subsection{Project Scope}
+
+The system is intended to support:
+
+\begin{itemize}
+    \item Prize registration and management.
+    \item Crane machine registration and management.
+    \item Storage location management.
+    \item Inventory quantity tracking.
+    \item Shipment and inventory transfer tracking.
+    \item Employee accounts and access permissions.
+    \item Activity tracking and accountability.
+\end{itemize}
+
+The system is designed for internal business
+inventory operations rather than public consumer
+use.
+
+% OVERALL DESCRIPTION
+
+\section{Overall System Description}
+
+\subsection{Product Perspective}
+
+CPIS will be developed as a web-based application
+with three primary components:
+
+\begin{enumerate}
+    \item Frontend: Provides the user interface
+    through which employees interact with the system.
+    \item Backend: Processes application requests,
+    validates information, and manages business logic.
+    \item Database: Stores inventory, prize, crane,
+    storage, shipment, and user information.
+\end{enumerate}
+
+The frontend will communicate with the backend
+through API requests. The backend will communicate
+with the PostgreSQL database through Prisma ORM.
+
+\subsection{User Classes}
+
+The system is intended for multiple employees
+within one business.
+
+\subsubsection{Business Owner / Administrator}
+
+The administrator is responsible for overseeing
+the application and managing employee access.
+
+Planned responsibilities include:
+
+\begin{itemize}
+    \item Managing employee accounts.
+    \item Overseeing inventory information.
+    \item Managing access permissions.
+    \item Reviewing system activity.
+\end{itemize}
+
+\subsubsection{Manager}
+
+Managers oversee daily inventory operations.
+
+Planned responsibilities include:
+
+\begin{itemize}
+    \item Managing prize records.
+    \item Managing crane machine records.
+    \item Reviewing inventory quantities.
+    \item Managing storage information.
+    \item Reviewing shipments and transfers.
+\end{itemize}
+
+\subsubsection{Employee}
+
+Employees interact with the inventory system
+according to permissions assigned to their accounts.
+
+Planned responsibilities include:
+
+\begin{itemize}
+    \item Viewing inventory information.
+    \item Viewing prize information.
+    \item Viewing crane machine information.
+    \item Performing permitted inventory operations.
+\end{itemize}
+
+Detailed account permissions will be introduced
+during the user management development phase.
+
+% FUNCTIONAL REQUIREMENTS
+
+\section{Functional Requirements}
+
+\subsection{Prize Management}
+
+\begin{enumerate}[label=FR-P\arabic*:]
+    \item The system shall allow authorized users
+    to register new plush prizes.
+
+    \item The system shall store prize information,
+    including a unique identifier and descriptive
+    information.
+
+    \item The system shall allow users to view
+    existing prize records.
+
+    \item The system shall allow authorized users
+    to update prize information.
+
+    \item The system shall prevent duplicate
+    prize identifiers.
+\end{enumerate}
+
+\subsection{Crane Management}
+
+\begin{enumerate}[label=FR-C\arabic*:]
+    \item The system shall allow authorized users
+    to register crane machines.
+
+    \item Each crane machine shall have a unique
+    identifier.
+
+    \item The system shall allow users to view
+    existing crane records.
+
+    \item The system shall allow authorized users
+    to update crane information.
+
+    \item The system shall prevent duplicate
+    crane identifiers.
+\end{enumerate}
+
+\subsection{Storage and Inventory Management}
+
+\begin{enumerate}[label=FR-I\arabic*:]
+    \item The system shall support the management
+    of inventory storage locations.
+
+    \item The system shall track the quantities
+    of inventory items.
+
+    \item The system shall associate inventory
+    records with appropriate storage locations.
+
+    \item The system shall allow authorized users
+    to update inventory quantities.
+
+    \item The system shall prevent negative
+    inventory quantities.
+
+    \item The system shall allow users to view
+    current inventory information.
+\end{enumerate}
+
+\subsection{Shipment and Transfer Management}
+
+Planned for Snapshot 2:
+
+\begin{enumerate}[label=FR-S\arabic*:]
+    \item The system shall support recording
+    incoming inventory shipments.
+
+    \item The system shall support inventory
+    transfers between storage locations.
+
+    \item The system shall maintain shipment
+    and transfer information.
+
+    \item The system shall update inventory
+    quantities following authorized operations.
+\end{enumerate}
+
+\subsection{User Management}
+
+Planned for Snapshot 3:
+
+\begin{enumerate}[label=FR-U\arabic*:]
+    \item The system shall support employee
+    user accounts.
+
+    \item The system shall support user
+    authentication.
+
+    \item The system shall support different
+    levels of access permissions.
+
+    \item The system shall restrict operations
+    according to assigned permissions.
+
+    \item The system shall maintain records
+    of important user activities.
+\end{enumerate}
+
+% NON FUNCTIONAL REQUIREMENTS
+
+\section{Non-Functional Requirements}
+
+\subsection{Usability}
+
+\begin{enumerate}
+    \item The interface should be easy to
+    understand and navigate.
+    \item Inventory information should be
+    presented clearly.
+    \item Common inventory operations should
+    require minimal navigation.
+\end{enumerate}
+
+\subsection{Performance}
+
+\begin{enumerate}
+    \item The application should respond to
+    ordinary user requests without unnecessary
+    delays.
+    \item Database queries should be designed
+    to retrieve relevant inventory information
+    efficiently.
+    \item The system should support multiple
+    employees accessing shared inventory data.
+\end{enumerate}
+
+\subsection{Reliability}
+
+\begin{enumerate}
+    \item The system should validate user input
+    before storing information.
+    \item The database should maintain data
+    consistency.
+    \item Inventory updates should not result
+    in invalid quantities.
+    \item The system should handle invalid
+    requests without crashing.
+\end{enumerate}
+
+\subsection{Maintainability}
+
+\begin{enumerate}
+    \item The application should use a modular
+    frontend and backend structure.
+    \item Source code should be maintained
+    through GitHub.
+    \item Dependencies should be documented.
+    \item The system should support future
+    feature additions.
+\end{enumerate}
+
+\subsection{Security}
+
+\begin{enumerate}
+    \item Database access should be restricted
+    to the backend service.
+    \item Sensitive configuration information
+    should not be committed to GitHub.
+    \item User input should be validated.
+    \item Passwords, when authentication is
+    implemented, must be securely hashed.
+    \item Access permissions should be enforced
+    by the backend.
+\end{enumerate}
+
+% EXTERNAL INTERFACES
+
+\section{External Interface Requirements}
+
+\subsection{User Interface}
+
+The application will provide a web-based interface
+accessible through a supported web browser.
+
+The planned interface will include:
+
+\begin{itemize}
+    \item Inventory dashboard.
+    \item Prize management page.
+    \item Crane management page.
+    \item Storage and inventory page.
+    \item Shipment and transfer page.
+    \item User management page.
+\end{itemize}
+
+Pages will be introduced as their corresponding
+features are developed.
+
+\subsection{Hardware Interfaces}
+
+Users will access the application through
+computers or other devices capable of running
+a supported web browser.
+
+No specialized hardware is required for the
+initial project scope.
+
+\subsection{Software Interfaces}
+
+The planned software interfaces include:
+
+\begin{itemize}
+    \item React and TypeScript frontend.
+    \item Node.js and Express backend.
+    \item PostgreSQL relational database.
+    \item Prisma ORM for database operations.
+    \item Docker and Docker Compose for
+    container management.
+\end{itemize}
+
+\subsection{Database Requirements}
+
+PostgreSQL will serve as the primary database.
+
+The database is expected to maintain records
+for the following entities:
+
+\begin{itemize}
+    \item Prizes.
+    \item Crane machines.
+    \item Storage locations.
+    \item Inventory quantities.
+    \item Shipments and transfers.
+    \item Employees and user accounts.
+    \item Activity records.
+\end{itemize}
+
+Database relationships and constraints will
+be defined in the Software Design Document.
+
+% LEGAL AND ETHICAL
+
+\section{Legal and Ethical Considerations}
+
+\subsection{User Privacy}
+
+Employee information must be handled responsibly.
+Only information necessary for operating the
+application should be collected.
+
+User information should not be exposed to
+unauthorized employees or external parties.
+
+\subsection{Data Security}
+
+Database credentials and other sensitive
+configuration information must be protected.
+
+Future authentication functionality should
+protect employee accounts and prevent
+unauthorized access.
+
+\subsection{Data Integrity}
+
+Inventory information must remain accurate
+and consistent.
+
+The system should prevent invalid quantities,
+duplicate identifiers, and unintended changes
+to shared inventory records.
+
+\subsection{Accountability}
+
+Inventory changes may affect multiple employees
+within the same business.
+
+The planned activity logging functionality
+will help establish accountability by recording
+important actions and their associated users.
+
+\subsection{Ethical Considerations}
+
+The system should treat employees fairly
+and protect their information.
+
+Activity tracking should be limited to
+legitimate business operations and should
+not collect unnecessary personal information.
+
+% DEVELOPMENT SNAPSHOTS
+
+\section{Development Snapshot Allocation}
+
+\subsection{Snapshot 1 -- Core Inventory Foundation}
+
+Establish the system architecture and develop
+the initial prize, crane, and inventory
+management functionality.
+
+\subsection{Snapshot 2 -- Inventory Operations}
+
+Expand inventory functionality through
+shipment tracking, inventory transfers,
+and additional inventory operations.
+
+\subsection{Snapshot 3 -- User Management and Security}
+
+Introduce employee authentication, access
+permissions, and activity logging.
+
+\subsection{Snapshot 4 -- Finalization}
+
+Complete final improvements, validation,
+documentation, and identify future development
+opportunities.
+
+% GLOSSARY
+
+\section{Glossary}
+
+\begin{longtable}{|p{3cm}|p{10cm}|}
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+API & Application Programming Interface. \\
+\hline
+CPIS & Crane / Plush Inventory System. \\
+\hline
+CRUD & Create, Read, Update, and Delete. \\
+\hline
+CSS & Cascading Style Sheets. \\
+\hline
+ORM & Object-Relational Mapping. \\
+\hline
+REST & Representational State Transfer. \\
+\hline
+SRS & Software Requirements Specification. \\
+\hline
+SDD & Software Design Document. \\
+\hline
+UI & User Interface. \\
+\hline
+\end{longtable}
+
+% REFERENCES
+
+\section{References}
+
+\begin{enumerate}
+    \item React Documentation:
+    \url{https://react.dev/}
+
+    \item TypeScript Documentation:
+    \url{https://www.typescriptlang.org/docs/}
+
+    \item Express Documentation:
+    \url{https://expressjs.com/}
+
+    \item PostgreSQL Documentation:
+    \url{https://www.postgresql.org/docs/}
+
+    \item Prisma Documentation:
+    \url{https://www.prisma.io/docs}
+
+    \item Docker Documentation:
+    \url{https://docs.docker.com/}
+\end{enumerate}
+
+\end{document}
