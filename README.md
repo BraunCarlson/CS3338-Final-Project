@@ -29,21 +29,29 @@ The intended users of CPIS include:
 - **Employees:** Update inventory quantities and manage prize records.
 - **Inventory Managers:** Organize inventory and maintain accurate records.
 
+
 ## 4. Technology Stack
 
-The planned technology stack includes:
+The proposed CPIS technology stack establishes the initial development environment and system architecture.
 
 | Component | Technology |
 |---|---|
-| Frontend | React.js |
-| Backend | Node.js |
-| Backend Framework | Express.js |
-| Database | PostgreSQL |
+| Frontend Framework | React 18 |
+| Frontend Language | JavaScript |
+| Frontend Development Tool | Vite 5 |
+| Backend Runtime | Node.js 20 |
+| Backend Framework | Express.js 4 |
+| Database | PostgreSQL 16 |
+| Database Connectivity | pg |
 | Containerization | Docker |
+| Container Orchestration | Docker Compose |
 | Version Control | Git / GitHub |
 | Project Management | Jira |
 | Documentation | LaTeX |
 | Testing Documentation | TestRail |
+
+These technologies define the planned framework for the CPIS application. Additional dependencies may be introduced in future snapshots if required.
+
 
 ## 5. Project Objectives by Snapshot
 
