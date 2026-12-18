@@ -1,291 +1,235 @@
 
 \documentclass[12pt]{article}
-
 \usepackage[margin=1in]{geometry}
 \usepackage{setspace}
-\usepackage{titlesec}
 \usepackage{hyperref}
 \usepackage{enumitem}
-\usepackage{array}
-
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue
-}
+\usepackage{longtable}
 
 \onehalfspacing
 
+\title{\textbf{Crane / Plush Inventory System (CPIS)}\\
+Snapshot 3 Objectives\\
+\large User Management and Security Planning}
+\author{CS3338 -- Software Engineering}
+\date{Snapshot 3 -- Checkpoint 3}
+
 \begin{document}
-
-\begin{titlepage}
-    \centering
-    \vspace*{2cm}
-
-    {\Huge \textbf{Crane / Plush Inventory System}}\\[0.5cm]
-    {\Large CPIS}\\[1.5cm]
-
-    {\LARGE \textbf{Snapshot 3 Objectives}}\\[1cm]
-
-    {\large User Management and System Security Planning}\\[2cm]
-
-    \textbf{Course:} CS3338 -- Software Engineering\\[0.3cm]
-    \textbf{Project Repository:}
-
-    \url{https://github.com/BraunCarlson/CS3338-Final-Project}
-
-    \vfill
-
-    \textbf{Snapshot Period:}\\
-    Following Snapshot 2
-
-    \vspace{1cm}
-\end{titlepage}
-
-\tableofcontents
-\newpage
+\maketitle
 
 \section{Introduction}
 
-The purpose of Snapshot 3 is to expand the CPIS project
-framework by documenting user management and system
-security requirements.
+Snapshot 3 expands the CPIS project framework with planning for
+user account management, authentication, role-based permissions,
+and system activity tracking.
 
-This snapshot focuses on the proposed approach for
-managing user accounts, authentication, role-based
-permissions, and system activity records.
+This checkpoint builds on the inventory and shipment planning
+established in Snapshot 2. It defines the proposed user-management
+and security requirements, supporting tasks, design considerations,
+testing scenarios, and documentation updates.
 
-These capabilities are intended to establish a
-structured security model for the planned inventory
-system. The work focuses on requirements, design,
-documentation, and testing plans rather than claiming
-that a complete security implementation exists.
+The features described in this document are planned features.
+This snapshot does not claim that a functioning authentication or
+authorization system has been implemented.
 
-\section{Primary Objectives}
+\section{New Project Objective}
 
-\subsection{User Account Management}
+\subsection{User Management and System Security Planning}
 
-Define the requirements for managing user accounts
-within the proposed CPIS system.
+The new objective is to define how users would access and interact
+with the proposed CPIS system.
 
-The planned account management capabilities should
-address:
-
-\begin{itemize}
-    \item Creating user account records.
-    \item Viewing and maintaining user information.
-    \item Updating account information.
-    \item Defining account status.
-    \item Identifying required account information.
-\end{itemize}
-
-\subsection{User Authentication}
-
-Document the requirements for verifying user identity
-before access to protected system areas is permitted.
-
-The planned authentication process should address:
-
-\begin{itemize}
-    \item User login requirements.
-    \item Credential validation.
-    \item Handling invalid login attempts.
-    \item Secure handling of user credentials.
-    \item Access restrictions for unauthenticated users.
-\end{itemize}
-
-\subsection{Role-Based Access Permissions}
-
-Define how different user roles are intended to
-control access to CPIS functionality.
-
-The proposed permission model should address:
-
-\begin{itemize}
-    \item Identifying the system's user roles.
-    \item Defining permissions associated with each role.
-    \item Restricting access to authorized functionality.
-    \item Preventing unauthorized inventory changes.
-    \item Documenting permission requirements.
-\end{itemize}
-
-\subsection{System Activity Logging}
-
-Establish requirements for documenting important
-system activities.
-
-The proposed activity records should account for:
-
-\begin{itemize}
-    \item Identifying the user associated with an activity.
-    \item Recording relevant activity descriptions.
-    \item Recording the date and time of activities.
-    \item Documenting inventory-related changes.
-    \item Supporting review of recorded system activities.
-\end{itemize}
-
-\subsection{Security Requirements}
-
-Document security considerations for the proposed
-CPIS architecture.
-
-Areas of consideration include:
-
-\begin{itemize}
-    \item Protecting user account information.
-    \item Restricting unauthorized access.
-    \item Defining credential-handling expectations.
-    \item Maintaining appropriate access permissions.
-    \item Protecting the consistency of inventory records.
-\end{itemize}
-
-\section{Technology Stack}
-
-The proposed CPIS framework continues to use the
-technology stack established in previous snapshots:
-
-\begin{itemize}
-    \item \textbf{Frontend:} React 18 with JavaScript,
-    using Vite as the frontend development and build tool.
-    \item \textbf{Backend:} Node.js 20 and Express.js 4
-    for the planned server-side API.
-    \item \textbf{Database:} PostgreSQL 16 as the planned
-    relational database management system.
-    \item \textbf{Database Connectivity:} The Node.js
-    \texttt{pg} package for planned database connectivity.
-    \item \textbf{Containerization:} Docker and Docker
-    Compose for the development environment.
-    \item \textbf{Version Control:} Git and GitHub for
-    source control and team collaboration.
-\end{itemize}
-
-The technology stack represents the proposed
-development environment and architecture. No
-additional technology is assumed to have been
-implemented as part of this snapshot.
-
-\section{Sprint Objectives}
-
-Snapshot 3 is organized around the following areas
-of work.
-
-\subsection{Account and Authentication Planning}
-
-The objective is to define the requirements for
-user account management and authentication.
-
-Expected outcomes:
-
-\begin{itemize}
-    \item User account requirements are documented.
-    \item Authentication requirements are established.
-    \item Invalid authentication scenarios are identified.
-    \item Account information requirements are defined.
-\end{itemize}
-
-\subsection{Permissions and Activity Tracking Planning}
-
-The objective is to define how access permissions
-and system activity records should be represented
-within CPIS.
-
-Expected outcomes:
-
-\begin{itemize}
-    \item Proposed user roles are documented.
-    \item Permissions for each role are described.
-    \item Unauthorized access scenarios are identified.
-    \item Activity logging requirements are documented.
-    \item Relevant security workflows are prepared.
-\end{itemize}
-
-\section{Testing and Validation}
-
-Snapshot 3 testing documentation will focus on
-authentication, account management, permissions,
-and activity tracking.
-
-Potential test scenarios include:
+The planned feature areas include:
 
 \begin{enumerate}
-    \item Creating a user account with valid information.
-    \item Attempting to create an account with missing
-    required information.
-    \item Attempting to log in with invalid credentials.
-    \item Attempting to access protected functionality
-    without authentication.
-    \item Attempting to perform an action without the
-    required role permission.
-    \item Verifying that a proposed activity record
-    contains the required information.
-    \item Attempting to modify account information
-    without appropriate authorization.
+    \item \textbf{User Account Management:} Define the information
+    required for user accounts and account maintenance.
+    \item \textbf{Authentication:} Define how users would provide
+    credentials to access the proposed system.
+    \item \textbf{Role-Based Permissions:} Define different access
+    levels and the actions permitted for each role.
+    \item \textbf{Access Restrictions:} Document which operations
+    require authorization.
+    \item \textbf{Activity Tracking:} Define the information that
+    should be recorded when users perform important system actions.
 \end{enumerate}
 
-Test cases and test results are to be organized in
-TestRail as required for Snapshot 3. Reports should
-document the test cases and their recorded outcomes.
-No test result should be represented as passed unless
-it has actually been executed and verified.
+\section{Tasks and Planning}
+
+The following tasks are planned to support this objective:
+
+\begin{enumerate}
+    \item Identify the proposed user types and their responsibilities.
+    \item Define the information required to create and maintain
+    user accounts.
+    \item Document the proposed authentication process.
+    \item Define role-based access requirements.
+    \item Identify operations that require specific permissions.
+    \item Define the proposed activity information to be recorded.
+    \item Identify security and access-control requirements.
+    \item Update the System Requirements Specification (SRS).
+    \item Update the System Design Document (SDD).
+    \item Update the design specification and user manual.
+    \item Revise the workflow to include authentication and
+    authorization considerations.
+    \item Prepare TestRail test cases and Snapshot 3 documentation.
+\end{enumerate}
+
+Task assignments and progress should be maintained in the group's
+Jira project board. Individual assignees and completion status should
+reflect the actual project board.
+
+\section{TestRail Planning and Documentation}
+
+TestRail documentation for Snapshot 3 will describe test scenarios
+for the proposed account-management and security requirements.
+
+Planned test scenarios include:
+
+\begin{enumerate}
+    \item Verify that the proposed account-creation requirements
+    identify required user information.
+    \item Verify that missing required account information is
+    identified.
+    \item Verify that the authentication requirements address
+    invalid credentials.
+    \item Verify that protected system areas require authentication.
+    \item Verify that users cannot perform actions outside their
+    assigned permissions.
+    \item Verify that the proposed activity record includes the
+    relevant user and action information.
+    \item Verify that account information cannot be modified by
+    unauthorized users.
+\end{enumerate}
+
+TestRail should contain the applicable test cases and reports for
+this checkpoint. Test execution results must represent actual
+testing. Test cases that have only been planned must not be
+reported as passed.
+
+\section{Dependency and Library Review}
+
+The project will continue using the technology foundation established
+in earlier snapshots:
+
+\begin{itemize}
+    \item React 18 with JavaScript and Vite 5.
+    \item Node.js 20 and Express.js 4.
+    \item PostgreSQL 16.
+    \item Node.js \texttt{pg} package for proposed database connectivity.
+    \item Docker and Docker Compose.
+    \item Git and GitHub for version control.
+\end{itemize}
+
+No additional dependencies or libraries are currently proposed for
+this checkpoint. Authentication, authorization, and activity
+tracking requirements will first be documented at the framework
+and design level. Any library considered for future implementation
+must be reviewed and recorded before it is added to the project.
+
+\section{Documentation Updates}
+
+\subsection{User Manual}
+
+The user manual will be updated to describe the proposed user
+account and access workflows, including:
+
+\begin{itemize}
+    \item The purpose of user accounts.
+    \item The proposed login and authentication process.
+    \item The differences between proposed user roles.
+    \item The types of actions restricted by permissions.
+    \item The purpose of system activity tracking.
+\end{itemize}
+
+The manual will describe intended behavior and will not imply that
+these features are currently available in a functioning application.
+
+\subsection{Design Specification}
+
+The design specification will be expanded to document the proposed
+user information, authentication flow, role definitions, permission
+rules, and activity-record structure.
+
+It will also explain how these planned features relate to the
+existing frontend, backend, and database architecture.
+
+\subsection{System Design Document (SDD)}
+
+The SDD will be updated with the proposed design of the user
+management and security areas. This includes the planned
+relationships between user accounts, roles, permissions, and
+activity records, as well as the expected interactions between
+system components.
+
+\subsection{System Requirements Specification (SRS)}
+
+The SRS will be expanded with functional and nonfunctional
+requirements related to:
+
+\begin{itemize}
+    \item User account information and management.
+    \item Authentication and access requirements.
+    \item Role-based permissions.
+    \item Restrictions on unauthorized operations.
+    \item Activity tracking and record requirements.
+\end{itemize}
+
+\subsection{Workflow Update}
+
+The system workflow will be revised to account for the proposed
+user access process:
+
+\begin{enumerate}
+    \item A user attempts to access the proposed system.
+    \item The system requests the required authentication information.
+    \item The proposed authentication process evaluates the credentials.
+    \item The user's assigned role and permissions are considered.
+    \item The user is permitted or denied access to the requested action.
+    \item Relevant activity information is identified for recording.
+\end{enumerate}
+
+The workflow will also show how authorized users would interact
+with the inventory, shipment, and storage-planning features
+documented in earlier snapshots.
 
 \section{Snapshot 3 Scope}
 
-Snapshot 3 includes:
-
-\begin{itemize}
-    \item User account management requirements.
-    \item Authentication requirements and workflows.
-    \item Role-based permission planning.
-    \item System activity logging requirements.
-    \item Security considerations for the proposed system.
-    \item Identification of authentication and access
-    validation scenarios.
-    \item Snapshot 3 testing documentation and TestRail
-    reporting.
-\end{itemize}
-
-Final project review and overall documentation
-preparation remain for Snapshot 4.
+Snapshot 3 focuses on documenting the proposed user-management
+and security framework. It expands the project requirements and
+design without claiming that account management, authentication,
+permissions, or activity tracking have been fully implemented.
 
 \section{Success Criteria}
 
-Snapshot 3 will be considered complete when:
+Snapshot 3 will be considered documented when:
 
-\begin{enumerate}
-    \item User account requirements are documented.
-    \item Authentication requirements are documented.
-    \item Proposed user roles and permissions are defined.
-    \item Activity logging requirements are documented.
-    \item Security considerations are recorded.
-    \item Authentication and permission test cases are
-    organized in TestRail.
-    \item Required Snapshot 3 test reporting is documented.
-    \item Snapshot documentation is maintained in GitHub.
-\end{enumerate}
+\begin{itemize}
+    \item The user-management and security objective is defined.
+    \item Supporting tasks are documented in the project plan.
+    \item TestRail test cases and applicable reports are prepared.
+    \item Dependencies and libraries have been reviewed.
+    \item The user manual and design specification include the new scope.
+    \item The SDD and SRS include the proposed security requirements
+    and design details.
+    \item The workflow includes the proposed user access process.
+\end{itemize}
 
 \section{Transition to Snapshot 4}
 
-Upon completion of Snapshot 3, the CPIS project
-framework will include documented requirements for
-inventory operations, shipment tracking, transfers,
-user management, and system security.
+Snapshot 4 will focus on final project review, documentation
+consistency, finishing touches, and the final project reflection.
+It will also identify features and ideas that were not completed
+within the project schedule and document them as future work.
 
-Snapshot 4 will focus on reviewing and organizing
-the complete project framework, validating the
-consistency of project documentation, and preparing
-the final project deliverables and presentation.
+\section{Version History}
 
-\section{Document Version History}
-
-\begin{center}
-\begin{tabular}{|c|c|p{8cm}|}
+\begin{longtable}{|p{2cm}|p{3cm}|p{8cm}|}
 \hline
 \textbf{Version} & \textbf{Date} & \textbf{Description} \\
 \hline
-1.0 & December 18, 2026 &
-Initial Snapshot 3 objectives document. \\
+1.0 & December 18, 2026 & Initial Snapshot 3 objectives document. \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \end{document}
