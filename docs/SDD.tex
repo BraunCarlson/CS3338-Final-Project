@@ -1,0 +1,401 @@
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{titlesec}
+
+\onehalfspacing
+
+\title{
+    \textbf{Software Design Document}\\
+    \large Crane / Plush Inventory System (CPIS)
+}
+
+\author{
+    CS3338 Software Engineering\\
+    Group 2
+}
+
+\date{Snapshot 1 -- Initial Project Planning}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+% -------------------------------
+\section{Document Information}
+
+\subsection{Version History}
+
+\begin{longtable}{|c|c|p{7cm}|}
+\hline
+\textbf{Version} & \textbf{Date} & \textbf{Description} \\
+\hline
+1.0 & Initial Snapshot & Initial system design and architecture planning. \\
+\hline
+\end{longtable}
+
+% -------------------------------
+\section{Introduction}
+
+\subsection{Purpose}
+
+The purpose of this Software Design Document (SDD)
+is to describe the proposed architecture, components,
+interfaces, and overall design of the Crane / Plush
+Inventory System (CPIS).
+
+CPIS is designed to help businesses manage plush
+prizes, crane machines, and inventory storage through
+a centralized inventory management application.
+
+This document establishes the initial technical
+design for the project and will be updated throughout
+future project snapshots.
+
+\subsection{Intended Audience}
+
+This document is intended for:
+
+\begin{itemize}
+    \item Project developers and team members.
+    \item Project managers and instructors.
+    \item Future maintainers of the application.
+    \item Users interested in understanding the
+    system's structure.
+\end{itemize}
+
+\subsection{Project Overview}
+
+The Crane / Plush Inventory System is a proposed
+web-based application that centralizes inventory
+management for businesses operating crane machines
+and managing plush prizes.
+
+The application will allow authorized users to
+organize inventory, monitor quantities, manage
+crane machine information, and maintain accurate
+records.
+
+The system will use a client-server architecture
+with a relational database.
+
+% -------------------------------
+\section{System Architecture}
+
+\subsection{Architecture Overview}
+
+CPIS will follow a three-tier architecture:
+
+\begin{enumerate}
+    \item Presentation Layer: React.js frontend.
+    \item Application Layer: Node.js and Express.js backend.
+    \item Data Layer: PostgreSQL relational database.
+\end{enumerate}
+
+Each layer will have a specific responsibility
+and communicate through defined interfaces.
+
+\subsection{Frontend Architecture}
+
+The frontend will be developed using React.js.
+
+Its primary responsibilities include:
+
+\begin{itemize}
+    \item Displaying the application dashboard.
+    \item Providing inventory management interfaces.
+    \item Displaying plush prize information.
+    \item Displaying crane machine information.
+    \item Allowing users to add, edit, and view records.
+    \item Communicating with the backend API.
+\end{itemize}
+
+The frontend will organize application features
+into reusable components and pages.
+
+\subsection{Backend Architecture}
+
+The backend will use Node.js with Express.js.
+
+Its responsibilities include:
+
+\begin{itemize}
+    \item Processing frontend API requests.
+    \item Validating submitted information.
+    \item Applying inventory management logic.
+    \item Communicating with the PostgreSQL database.
+    \item Handling application errors.
+    \item Enforcing access restrictions.
+\end{itemize}
+
+The backend will provide REST API endpoints
+for communication between the frontend and database.
+
+\subsection{Database Architecture}
+
+PostgreSQL will serve as the primary relational
+database for CPIS.
+
+The initial proposed database entities include:
+
+\begin{itemize}
+    \item Users: Stores authorized user account
+    information and role assignments.
+    \item Plush Inventory: Stores plush prize names,
+    descriptions, quantities, and other attributes.
+    \item Crane Machines: Stores machine names,
+    identifiers, and operational information.
+    \item Inventory Records: Tracks inventory
+    quantities and relevant changes.
+    \item Machine Inventory: Associates plush
+    prizes with individual crane machines.
+\end{itemize}
+
+Relationships between these entities will be
+established using primary and foreign keys.
+
+The final database schema will be refined
+during implementation.
+
+\subsection{System Communication}
+
+The expected communication process is:
+
+\begin{enumerate}
+    \item A user accesses CPIS through a web browser.
+    \item The React frontend displays the interface.
+    \item The frontend sends requests to the
+    Express.js backend.
+    \item The backend validates and processes
+    the requests.
+    \item The backend retrieves or updates data
+    in PostgreSQL.
+    \item The backend returns a response to
+    the frontend.
+    \item The frontend displays the updated
+    information to the user.
+\end{enumerate}
+
+% -------------------------------
+\section{User Interface Design}
+
+\subsection{Dashboard}
+
+The dashboard will serve as the primary landing
+page after a user accesses the application.
+
+It is expected to provide an overview of inventory
+and navigation to the system's main features.
+
+\subsection{Inventory Management Page}
+
+The inventory management page will allow users
+to view and organize plush prize inventory.
+
+Planned functionality includes:
+
+\begin{itemize}
+    \item Viewing inventory records.
+    \item Adding new plush items.
+    \item Editing existing inventory information.
+    \item Updating quantities.
+    \item Searching and filtering inventory.
+\end{itemize}
+
+\subsection{Crane Machine Management Page}
+
+This page will allow users to view and manage
+registered crane machines.
+
+Planned functionality includes:
+
+\begin{itemize}
+    \item Viewing crane machine records.
+    \item Adding and editing machine information.
+    \item Associating inventory with machines.
+    \item Monitoring machine inventory assignments.
+\end{itemize}
+
+\subsection{User and Access Management}
+
+The system is planned to support authorized
+user access.
+
+User roles and permissions will be defined
+during development to ensure that users only
+access appropriate application features.
+
+% -------------------------------
+\section{Database and Data Management}
+
+\subsection{Data Organization}
+
+The PostgreSQL database will organize information
+into related tables.
+
+Each record will have an identifier, and
+relationships will connect relevant inventory,
+machine, and user information.
+
+\subsection{Data Integrity}
+
+The system will use database constraints and
+backend validation to help maintain accurate
+inventory information.
+
+Potential safeguards include:
+
+\begin{itemize}
+    \item Required fields.
+    \item Unique identifiers.
+    \item Valid quantity values.
+    \item Foreign key relationships.
+    \item Validation of inventory updates.
+\end{itemize}
+
+\subsection{Data Security}
+
+The application will be designed to protect
+stored information.
+
+Planned security considerations include:
+
+\begin{itemize}
+    \item Restricted access to authorized users.
+    \item Secure handling of user credentials.
+    \item Server-side input validation.
+    \item Protection of database credentials
+    through environment variables.
+    \item Limiting direct database access.
+\end{itemize}
+
+% -------------------------------
+\section{Development Environment and Dependencies}
+
+The initial technology stack will include:
+
+\begin{longtable}{|p{3.5cm}|p{9cm}|}
+\hline
+\textbf{Technology} & \textbf{Purpose} \\
+\hline
+React.js & Frontend user interface. \\
+\hline
+Node.js & Backend JavaScript runtime. \\
+\hline
+Express.js & Backend web framework and REST API. \\
+\hline
+PostgreSQL & Relational database management. \\
+\hline
+pg & Node.js PostgreSQL database client. \\
+\hline
+Docker & Application containerization. \\
+\hline
+Docker Compose & Multi-service development environment. \\
+\hline
+GitHub & Source control and project documentation. \\
+\hline
+Jira & Project planning and task management. \\
+\hline
+\end{longtable}
+
+Additional libraries may be introduced as
+the project develops.
+
+% -------------------------------
+\section{System Workflow}
+
+The high-level workflow is:
+
+\begin{enumerate}
+    \item The user opens the CPIS web application.
+    \item The frontend presents available features.
+    \item The user requests an inventory or
+    machine management operation.
+    \item The frontend communicates with the
+    backend API.
+    \item The backend validates the request.
+    \item PostgreSQL retrieves or updates
+    the requested information.
+    \item The backend returns the result.
+    \item The frontend updates the displayed data.
+\end{enumerate}
+
+The backend will act as the intermediary between
+the user interface and the database.
+
+Users will not directly access the database.
+
+% -------------------------------
+\section{Future Design Considerations}
+
+The following features may be considered
+for future development:
+
+\begin{itemize}
+    \item Inventory reporting and analytics.
+    \item Low-stock notifications.
+    \item Inventory movement history.
+    \item Advanced search and filtering.
+    \item Expanded user permissions.
+    \item Additional dashboard statistics.
+\end{itemize}
+
+These features will be evaluated during
+subsequent project snapshots.
+
+% -------------------------------
+\section{Glossary}
+
+\begin{longtable}{|p{3cm}|p{9cm}|}
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+API & Application Programming Interface. \\
+\hline
+CPIS & Crane / Plush Inventory System. \\
+\hline
+CRUD & Create, Read, Update, and Delete. \\
+\hline
+DB & Database. \\
+\hline
+REST & Representational State Transfer. \\
+\hline
+SDD & Software Design Document. \\
+\hline
+UI & User Interface. \\
+\hline
+UX & User Experience. \\
+\hline
+\end{longtable}
+
+% -------------------------------
+\section{References}
+
+\begin{itemize}
+    \item React Documentation:
+    \url{https://react.dev/}
+
+    \item Node.js Documentation:
+    \url{https://nodejs.org/docs/}
+
+    \item Express.js Documentation:
+    \url{https://expressjs.com/}
+
+    \item PostgreSQL Documentation:
+    \url{https://www.postgresql.org/docs/}
+
+    \item Docker Documentation:
+    \url{https://docs.docker.com/}
+\end{itemize}
+
+\end{document}
