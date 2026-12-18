@@ -1,0 +1,444 @@
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+
+\onehalfspacing
+
+\title{
+    \textbf{Design Specification}\\
+    \large Crane / Plush Inventory System (CPIS)
+}
+
+\author{CS3338 Software Engineering\\Group 2}
+
+\date{Snapshot 1 -- Initial Design}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+% -------------------------
+\section{Document Information}
+
+\subsection{Version History}
+
+\begin{longtable}{|c|c|p{7cm}|}
+\hline
+Version & Date & Description \\
+\hline
+1.0 & Initial Snapshot &
+Initial interface and feature design. \\
+\hline
+\end{longtable}
+
+% -------------------------
+\section{Project Overview}
+
+The Crane / Plush Inventory System (CPIS) is a
+web-based inventory management application designed
+to help businesses organize plush prizes, crane
+machines, and inventory storage.
+
+The application will provide a centralized
+interface for employees and administrators to
+manage inventory records and machine information.
+
+The frontend will use React.js, the backend will
+use Node.js and Express.js, and PostgreSQL will
+store application data.
+
+% -------------------------
+\section{User Roles and Permissions}
+
+CPIS will initially support two user roles.
+
+\subsection{Administrator}
+
+Administrators will have full access to the
+application.
+
+Planned permissions include:
+
+\begin{itemize}
+    \item View the system dashboard.
+    \item View and manage plush inventory.
+    \item Add, edit, and manage crane machines.
+    \item Assign inventory to crane machines.
+    \item View inventory information.
+    \item Create and manage employee accounts.
+    \item Manage user access and permissions.
+\end{itemize}
+
+\subsection{Employee}
+
+Employees will have access to operational
+inventory features.
+
+Planned permissions include:
+
+\begin{itemize}
+    \item View the system dashboard.
+    \item View plush inventory.
+    \item Add and edit inventory records.
+    \item Update inventory quantities.
+    \item View crane machine information.
+    \item Manage inventory assignments.
+\end{itemize}
+
+Employees will not have permission to create,
+delete, or manage user accounts.
+
+% -------------------------
+\section{Application Layout and Navigation}
+
+The application will use a consistent layout
+across its main pages.
+
+The planned layout includes:
+
+\begin{itemize}
+    \item A navigation sidebar or navigation menu.
+    \item A main content area.
+    \item A page title and relevant action buttons.
+    \item User account information.
+    \item A logout option.
+\end{itemize}
+
+Navigation options will depend on the
+authenticated user's permissions.
+
+% -------------------------
+\section{Page Specifications}
+
+\subsection{Login Page}
+
+\textbf{Purpose:}
+
+Provide secure access to the CPIS application.
+
+\textbf{Interface Elements:}
+
+\begin{itemize}
+    \item Username or email input.
+    \item Password input.
+    \item Login button.
+    \item Error message area.
+\end{itemize}
+
+\textbf{Expected Behavior:}
+
+Users will enter their credentials and submit
+the login form. The backend will validate
+their credentials and determine their assigned
+role.
+
+Successful authentication will direct users
+to the dashboard. Invalid credentials will
+produce an appropriate error message.
+
+\subsection{Dashboard Page}
+
+\textbf{Purpose:}
+
+Provide an overview of inventory and
+crane machine information.
+
+\textbf{Interface Elements:}
+
+\begin{itemize}
+    \item Total inventory summary.
+    \item Total crane machine count.
+    \item Inventory quantity information.
+    \item Navigation to management pages.
+    \item Relevant inventory alerts or summaries.
+\end{itemize}
+
+\textbf{Expected Behavior:}
+
+Users will access the dashboard after
+successful login.
+
+Dashboard information will be retrieved
+from the backend and displayed in a
+readable format.
+
+\subsection{Plush Inventory Management Page}
+
+\textbf{Purpose:}
+
+Allow users to organize and manage
+plush prize inventory.
+
+\textbf{Interface Elements:}
+
+\begin{itemize}
+    \item Inventory table.
+    \item Plush item name.
+    \item Item description.
+    \item Available quantity.
+    \item Search and filtering controls.
+    \item Add inventory button.
+    \item Edit and update actions.
+\end{itemize}
+
+\textbf{Expected Behavior:}
+
+Users will be able to view inventory records,
+add new plush items, edit existing information,
+and update quantities.
+
+The system will validate inventory data
+before saving changes.
+
+\subsection{Crane Machine Management Page}
+
+\textbf{Purpose:}
+
+Allow users to manage crane machine records.
+
+\textbf{Interface Elements:}
+
+\begin{itemize}
+    \item Machine listing.
+    \item Machine name or identifier.
+    \item Machine description.
+    \item Machine status, if applicable.
+    \item Add machine button.
+    \item Edit machine actions.
+\end{itemize}
+
+\textbf{Expected Behavior:}
+
+Authorized users will be able to view,
+add, and edit crane machine records.
+
+Machine information will be stored
+in the PostgreSQL database.
+
+\subsection{Inventory Assignment Page}
+
+\textbf{Purpose:}
+
+Allow users to associate plush inventory
+with individual crane machines.
+
+\textbf{Interface Elements:}
+
+\begin{itemize}
+    \item Machine selection control.
+    \item Plush item selection control.
+    \item Quantity assignment field.
+    \item Current assignment information.
+    \item Save or update assignment button.
+\end{itemize}
+
+\textbf{Expected Behavior:}
+
+Users will select a crane machine and
+the plush items assigned to it.
+
+The backend will validate assignment
+information and update the database.
+
+\subsection{User Management Page}
+
+\textbf{Purpose:}
+
+Allow administrators to manage employee
+accounts and application access.
+
+\textbf{Interface Elements:}
+
+\begin{itemize}
+    \item User account listing.
+    \item Employee name.
+    \item Email or username.
+    \item Assigned role.
+    \item Create user button.
+    \item Edit user information.
+    \item Account management actions.
+\end{itemize}
+
+\textbf{Expected Behavior:}
+
+Only administrators will have access
+to this page.
+
+Administrators will be able to create
+and manage employee accounts and
+assign appropriate roles.
+
+% -------------------------
+\section{Database Design Overview}
+
+The application will use PostgreSQL
+as its relational database.
+
+The initial proposed tables are:
+
+\subsection{Users Table}
+
+Stores employee and administrator
+account information.
+
+Proposed fields:
+
+\begin{itemize}
+    \item user\_id (Primary Key)
+    \item name
+    \item email
+    \item password\_hash
+    \item role
+\end{itemize}
+
+\subsection{Plush Inventory Table}
+
+Stores information about plush prizes.
+
+Proposed fields:
+
+\begin{itemize}
+    \item plush\_id (Primary Key)
+    \item name
+    \item description
+    \item quantity
+\end{itemize}
+
+\subsection{Crane Machines Table}
+
+Stores information about crane machines.
+
+Proposed fields:
+
+\begin{itemize}
+    \item machine\_id (Primary Key)
+    \item machine\_name
+    \item description
+    \item status
+\end{itemize}
+
+\subsection{Machine Inventory Table}
+
+Associates plush inventory with crane machines.
+
+Proposed fields:
+
+\begin{itemize}
+    \item assignment\_id (Primary Key)
+    \item machine\_id (Foreign Key)
+    \item plush\_id (Foreign Key)
+    \item assigned\_quantity
+\end{itemize}
+
+The database structure may be refined
+as implementation requirements become clearer.
+
+% -------------------------
+\section{Technology and Dependencies}
+
+\begin{longtable}{|p{4cm}|p{8cm}|}
+\hline
+Technology & Purpose \\
+\hline
+React.js & Frontend interface development. \\
+\hline
+React Router & Frontend page navigation. \\
+\hline
+Node.js & Backend runtime environment. \\
+\hline
+Express.js & Backend API development. \\
+\hline
+PostgreSQL & Relational database. \\
+\hline
+pg & PostgreSQL connectivity for Node.js. \\
+\hline
+Docker & Application containerization. \\
+\hline
+Docker Compose & Multi-container development setup. \\
+\hline
+\end{longtable}
+
+% -------------------------
+\section{Security and Access Design}
+
+The system will implement role-based access
+control.
+
+The backend will verify user permissions
+before allowing restricted operations.
+
+Additional security considerations include:
+
+\begin{itemize}
+    \item Passwords stored as secure hashes.
+    \item Authentication for protected pages.
+    \item Server-side authorization checks.
+    \item Input validation.
+    \item Environment variables for sensitive
+    configuration.
+    \item Restricted database access.
+\end{itemize}
+
+Hiding a page or button in the frontend
+will not replace backend permission checks.
+
+% -------------------------
+\section{Future Design Improvements}
+
+Potential improvements include:
+
+\begin{itemize}
+    \item Inventory analytics and reporting.
+    \item Low-stock alerts.
+    \item Inventory change history.
+    \item Improved dashboard visualizations.
+    \item More detailed employee permissions.
+    \item Mobile-friendly interface improvements.
+\end{itemize}
+
+% -------------------------
+\section{Glossary}
+
+\begin{longtable}{|p{3cm}|p{9cm}|}
+\hline
+Term & Definition \\
+\hline
+API & Application Programming Interface. \\
+\hline
+CPIS & Crane / Plush Inventory System. \\
+\hline
+CRUD & Create, Read, Update, and Delete. \\
+\hline
+DB & Database. \\
+\hline
+RBAC & Role-Based Access Control. \\
+\hline
+UI & User Interface. \\
+\hline
+UX & User Experience. \\
+\hline
+\end{longtable}
+
+% -------------------------
+\section{References}
+
+\begin{itemize}
+    \item React: \url{https://react.dev/}
+    \item React Router: \url{https://reactrouter.com/}
+    \item Node.js: \url{https://nodejs.org/}
+    \item Express: \url{https://expressjs.com/}
+    \item PostgreSQL: \url{https://www.postgresql.org/}
+    \item Docker: \url{https://docs.docker.com/}
+\end{itemize}
+
+\end{document}
